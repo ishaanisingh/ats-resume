@@ -10,7 +10,7 @@ class ComponentScores(BaseModel):
     
 class JDComparison(BaseModel):
     match_percentage: float
-    sementic_similarity: float
+    semantic_similarity: float
     matched_keywords: List[str]
     missing_keywords: List[str]
     skills_gap: List[str]
@@ -20,7 +20,7 @@ class SkillValidationDetails(BaseModel):
     unvalidated: List[str] = []
     total: int = 0
     validated_count: int = 0
-    validated_pct: float = 0.0
+    validation_pct: float = 0.0
     
 class IssueDetail(BaseModel):
     issue_title: str
