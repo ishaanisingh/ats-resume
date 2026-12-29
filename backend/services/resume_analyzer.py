@@ -129,6 +129,10 @@ def analyze_full_resume(
         "detailed_feedback": detailed_feedback,
         "jd_match_analysis": jd_comparison_result,
         "jd_comparison":     jd_comparison_result,
+        "keyword_match":     (
+            round(jd_comparison_result['match_percentage'], 1)
+            if jd_comparison_result else 0.0
+        ),
         "skills":            skills,
         "matched_keywords":  (
             jd_comparison_result['matched_keywords']
