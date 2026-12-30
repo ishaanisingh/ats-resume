@@ -120,7 +120,7 @@ def analyze_issues(
     if not edu_entries and not has_education_signal:
         detected.append(IssueDetail(
             issue_title="Missing Education Section",
-            severity_level="Moderate",
+            severity_level="Medium",
             ats_impact="Medium",
             explanation=(
                 "No education section was found. Most ATS systems expect an "
@@ -194,7 +194,7 @@ def analyze_issues(
             action_items_skills.append(f"({len(unvalidated) - 5} more unvalidated skills — review each one)")
         detected.append(IssueDetail(
             issue_title="Most Skills Lack Supporting Evidence",
-            severity_level="Moderate",
+            severity_level="Medium",
             ats_impact="High",
             explanation=(
                 f"{pct_unsupported}% of your listed skills ({len(unvalidated)} out of "
@@ -228,7 +228,7 @@ def analyze_issues(
     if len(description_lines) > 3 and len(action_verbs) < 3:
         detected.append(IssueDetail(
             issue_title="Bullet Points Lack Strong Action Verbs",
-            severity_level="Moderate",
+            severity_level="Medium",
             ats_impact="Medium",
             explanation=(
                 f"Your experience section has {len(description_lines)} bullet points but "
@@ -266,7 +266,7 @@ def analyze_issues(
     if experience_text and not has_metrics:
         detected.append(IssueDetail(
             issue_title="No Quantifiable Achievements Found",
-            severity_level="Moderate",
+            severity_level="Medium",
             ats_impact="Medium",
             explanation=(
                 "Your experience section does not contain any measurable outcomes "
