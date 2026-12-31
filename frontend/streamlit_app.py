@@ -34,7 +34,9 @@ if (
     and "code" in st.query_params
 ):
     from frontend.services import supabase_client
-    result = supabase_client.exchange_code_for_session(st.query_params["code"])
+    result = supabase_client.exchange_code_for_session(
+        st.query_params["code"], st.query_params.get("flow", "")
+    )
 
     #Always clear the ?code= param so a refresh doesn't try to re-exchange.
     st.query_params.clear()
@@ -91,7 +93,9 @@ with st.sidebar:
         # Signed-in state: show email + sign-out button.
         st.caption(f"Signed in as **{st.session_state.user_email}**")
         if st.button("Sign out", use_container_width=True):
-            supabase_client.sign_out()
+            supabase_client.sign_out(
+                st.session_state.access_token, st.session_state.refresh_token
+            )
             for k in ("access_token", "refresh_token", "user_id", "user_email"):
                 st.session_state[k] = None
             st.rerun()
