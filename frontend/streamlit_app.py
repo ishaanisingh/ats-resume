@@ -8,8 +8,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # Configure page
 st.set_page_config(
-    page_title="ATS Resume Scorer",
-    page_icon="🎯",
+    page_title="Shortlisted · Résumé checker",
+    page_icon="✅",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -64,13 +64,13 @@ if 'current_view' not in st.session_state:
 
 # Sidebar navigation
 with st.sidebar:
-    st.markdown("## Navigation")
+    st.markdown('<div class="brand">Short<mark>listed</mark></div>', unsafe_allow_html=True)
     
     if st.button("🏠 Home", use_container_width=True):
         st.session_state.current_view = 'landing'
         st.rerun()
     
-    if st.button("🎯 ATS Scorer", use_container_width=True):
+    if st.button("🚀 Roast my résumé", use_container_width=True):
         st.session_state.current_view = 'scorer'
         st.rerun()
     

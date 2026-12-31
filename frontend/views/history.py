@@ -29,8 +29,8 @@ def render() -> None:
         return
 
     if not history:
-        st.info("No analyses yet for this account. Run a scoring on the ATS Scorer page first.")
-        if st.button("🎯 Go to ATS Scorer"):
+        st.info("No analyses yet for this account. Run a scoring on the Scan page first.")
+        if st.button("🚀 Roast my résumé"):
             st.session_state.current_view = "scorer"
             st.rerun()
         return

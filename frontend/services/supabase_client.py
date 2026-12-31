@@ -91,15 +91,28 @@ def sign_up_with_password(email: str, password: str) -> Dict[str, Any]:
         return {'error': _humanize(exc)}
 
 
+@st.cache_resource
+def _oauth_cache() -> Dict[str, str]:
+    return {}
+
+
 def google_oauth_url() -> Dict[str, Any]:
     err = _missing_config()
     if err:
         return {'error': err}
     try:
-        resp = get_client().auth.sign_in_with_oauth({
+        client = get_client()
+        cache = _oauth_cache()
+        # Each sign_in_with_oauth() call overwrites the stored PKCE verifier, and
+        # Streamlit reruns often. Reuse the URL while its verifier is still pending.
+        verifier_key = f'{client.auth._storage_key}-code-verifier'
+        if cache.get('url') and client.auth._storage.get_item(verifier_key):
+            return {'url': cache['url']}
+        resp = client.auth.sign_in_with_oauth({
             'provider': 'google',
             'options': {'redirect_to': OAUTH_REDIRECT_URL},
         })
+        cache['url'] = resp.url
         return {'url': resp.url}
     except Exception as exc:
         logger.warning(f'oauth url generation failed: {exc}')

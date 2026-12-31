@@ -1,9 +1,9 @@
 :root {
     /* Primary Colors */
-    --primary-color: #4F46E5;
-    --primary-hover: #4338CA;
-    --primary-light: #818CF8;
-    --primary-dark: #3730A3;
+    --primary-color: #6D28D9;
+    --primary-hover: #5B21B6;
+    --primary-light: #A78BFA;
+    --primary-dark: #4C1D95;
     
     /* Status Colors */
     --success-color: #10B981;
@@ -20,13 +20,14 @@
     --info-dark: #2563EB;
     
     /* Neutral Colors */
-    --text-primary: #1F2937;
-    --text-secondary: #6B7280;
-    --text-muted: #9CA3AF;
-    --background-light: #F9FAFB;
-    --background-white: #FFFFFF;
-    --border-color: #E5E7EB;
-    --border-light: #F3F4F6;
+    /* Theme-neutral: follow Streamlit's light or dark text and background */
+    --text-primary: currentColor;
+    --text-secondary: #808495;
+    --text-muted: #8B8F9A;
+    --background-light: rgba(128, 128, 128, 0.10);
+    --background-white: transparent;
+    --border-color: rgba(128, 128, 128, 0.30);
+    --border-light: rgba(128, 128, 128, 0.18);
     
     /* Shadows */
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -71,7 +72,6 @@
    ============================================ */
 .stApp {
     font-family: var(--font-family-base);
-    color: var(--text-primary);
     line-height: 1.6;
 }
 
@@ -807,7 +807,7 @@ Animation utility classes */
 }
 
 .hover-glow:hover {
-    box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 0 20px rgba(109, 40, 217, 0.3);
 }
 
 .hover-border {
@@ -849,7 +849,7 @@ Animation utility classes */
 .form-input:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
 }
 
 .form-input:hover:not(:focus) {
@@ -892,12 +892,12 @@ Animation utility classes */
 
 .file-upload-area:hover {
     border-color: var(--primary-color);
-    background: rgba(79, 70, 229, 0.05);
+    background: rgba(109, 40, 217, 0.05);
 }
 
 .file-upload-area.drag-over {
     border-color: var(--primary-color);
-    background: rgba(79, 70, 229, 0.1);
+    background: rgba(109, 40, 217, 0.1);
     transform: scale(1.01);
 }
 
@@ -962,7 +962,7 @@ Animation utility classes */
     left: 50%;
     transform: translateX(-50%);
     padding: var(--spacing-xs) var(--spacing-sm);
-    background: var(--text-primary);
+    background: #1F2937;
     color: white;
     font-size: var(--font-size-sm);
     border-radius: var(--radius-sm);
@@ -1326,7 +1326,7 @@ Animation utility classes */
 
 .stTextInput > div > div > input:focus {
     border-color: var(--primary-color) !important;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1) !important;
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1) !important;
 }
 
 /* Streamlit text area */
@@ -1336,7 +1336,7 @@ Animation utility classes */
 
 .stTextArea > div > div > textarea:focus {
     border-color: var(--primary-color) !important;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1) !important;
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1) !important;
 }
 
 /* Streamlit radio buttons */
@@ -1720,3 +1720,57 @@ Animation utility classes */
     max-width: 300px;
     margin: 0 auto;
 }
+/* ============================================
+   SHORTLISTED BRAND: bold and playful
+   ============================================ */
+:root { --ink: #17121F; --sun: #FFD60A; --pink: #FF5C9A; --mint: #5EF2C2; --violet: #6D28D9; }
+
+.brand { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.04em; margin-bottom: 0.8rem; }
+.brand mark { background: var(--sun); color: var(--ink); padding: 0 0.25em; border-radius: 8px;
+              display: inline-block; transform: rotate(-4deg); }
+
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding: 2.2rem;
+        background: var(--violet); color: #fff; border: 3px solid var(--ink); border-radius: 26px;
+        box-shadow: 10px 10px 0 var(--pink); margin-bottom: 2rem; }
+.hero-copy { flex: 1 1 340px; }
+.hero-copy h1 { color: #fff; font-size: clamp(2.6rem, 5.5vw, 4.4rem); line-height: 1.05;
+                font-weight: 900; letter-spacing: -0.04em; }
+.hero mark { background: var(--sun); color: var(--ink); padding: 0 0.2em; border-radius: 12px;
+             display: inline-block; transform: rotate(-3deg); }
+.hero-copy p { font-size: 1.2rem; max-width: 30rem; }
+
+.paper { flex: 0 1 270px; position: relative; overflow: hidden; background: #fff; color: var(--ink);
+         border: 3px solid var(--ink); border-radius: 16px; padding: 1.4rem;
+         box-shadow: 8px 8px 0 var(--ink); animation: wobble 5s ease-in-out infinite; }
+.line { height: 10px; border-radius: 6px; background: #E6E1F0; margin: 11px 0; }
+.line.hit { background: var(--mint); }
+.scan { position: absolute; left: 0; right: 0; height: 4px; background: var(--pink);
+        box-shadow: 0 0 18px 6px rgba(255, 92, 154, 0.5); animation: scan 2.6s ease-in-out infinite alternate; }
+.stamp { display: inline-block; margin-top: 0.8rem; background: var(--sun); border: 3px solid var(--ink);
+         border-radius: 999px; padding: 0.25rem 0.9rem; font-weight: 900; transform: rotate(-6deg); }
+@keyframes scan { from { top: 6%; } to { top: 92%; } }
+@keyframes wobble { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-1deg) translateY(-6px); } }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.4rem; margin: 0.5rem 0 1.8rem; }
+.step { color: var(--ink); border: 3px solid var(--ink); border-radius: 20px; padding: 1.3rem;
+        box-shadow: 6px 6px 0 rgba(128, 128, 128, 0.55); transition: transform 150ms ease; }
+.step:nth-child(1) { background: var(--sun); }
+.step:nth-child(2) { background: var(--pink); }
+.step:nth-child(3) { background: var(--mint); }
+.step:hover { transform: rotate(-2deg) translateY(-4px); }
+.step i { display: block; font-size: 2.4rem; font-style: normal; }
+.step b { display: block; font-size: 1.25rem; font-weight: 900; margin: 0.3rem 0; }
+
+/* Chunky buttons everywhere */
+.stButton > button, .stFormSubmitButton > button, .stDownloadButton > button, .stLinkButton > a {
+    border: 2px solid var(--ink) !important; border-radius: 999px !important;
+    box-shadow: 4px 4px 0 rgba(128, 128, 128, 0.55); font-weight: 700;
+    transition: transform 120ms ease, box-shadow 120ms ease !important; }
+.stButton > button:hover, .stFormSubmitButton > button:hover, .stDownloadButton > button:hover, .stLinkButton > a:hover {
+    transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--pink); }
+.stButton > button:active, .stFormSubmitButton > button:active {
+    transform: translate(3px, 3px); box-shadow: 0 0 0 var(--pink); }
+.stButton > button[kind="primary"], .stButton > button[kind="primary"]:hover {
+    background: var(--sun) !important; color: var(--ink) !important; font-size: 1.1rem; }
+
+@media (prefers-reduced-motion: reduce) { .scan, .paper { animation: none; } .scan { top: 55%; } }

@@ -56,7 +56,7 @@ def display_score_breakdown(analysis: Dict[str, Any]) -> None:
             st.markdown(f"**{icon} {label}**")
             st.markdown(
                 f"""
-                <div style="background-color:#e0e0e0; border-radius:10px; height:20px; margin-bottom:5px;">
+                <div style="background-color:rgba(128,128,128,0.25); border-radius:10px; height:20px; margin-bottom:5px;">
                     <div style="background-color:{bar_color}; width:{percentage * 100}%;
                                 height:100%; border-radius:10px; transition:width 0.5s;"></div>
                 </div>

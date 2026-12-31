@@ -2,97 +2,43 @@ import streamlit as st
 
 
 def render():
-    
-    # Landing page CSS
     st.markdown("""
-    <style>
-        .main-header {
-            text-align: center;
-            padding: 3rem 2rem;
-            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #9333EA 100%);
-            color: white;
-            border-radius: 16px;
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 40px rgba(79, 70, 229, 0.3);
-        }
-        .main-header h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-    </style>
-    """, unsafe_allow_html=True)
-    
-    # Hero Section
-    st.markdown("""
-    <div class="main-header">
-        <h1>🎯 ATS Resume Scorer</h1>
-        <h3>Optimize Your Resume for Applicant Tracking Systems</h3>
-        <p>Get instant feedback on your resume's ATS compatibility with AI-powered analysis</p>
-    </div>
-    """, unsafe_allow_html=True)
-    
-    # Call-to-Action Button
-    col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
-        if st.button("🚀 Start Analyzing Your Resume", use_container_width=True, type="primary"):
+<div class="hero">
+<div class="hero-copy">
+<h1>Beat the bots.<br>Get <mark>shortlisted!</mark></h1>
+<p>A robot might read your résumé before a human does.
+Let's make sure it likes what it sees.</p>
+</div>
+<div class="paper" aria-hidden="true">
+<div class="scan"></div>
+<small>EXAMPLE SCAN 👀</small>
+<div class="line" style="width:60%;height:14px"></div>
+<div class="line" style="width:85%"></div>
+<div class="line hit" style="width:70%"></div>
+<div class="line" style="width:92%"></div>
+<div class="line" style="width:55%"></div>
+<div class="line hit" style="width:80%"></div>
+<div class="line" style="width:66%"></div>
+<div class="stamp">NAILED IT!</div>
+</div>
+</div>
+""", unsafe_allow_html=True)
+
+    col, _ = st.columns([1, 2])
+    with col:
+        if st.button("🚀 Roast my résumé", use_container_width=True, type="primary"):
             st.session_state.current_view = 'scorer'
             st.rerun()
-    
+
     st.markdown("---")
-    
-    # Features Overview
-    st.markdown("## ✨ Key Features")
-    
-    col1, col2, col3 = st.columns(3)
-    
-    with col1:
-        st.markdown("""
-        ### 📊 Comprehensive Scoring
-        Get detailed scores across 5 key dimensions:
-        - Formatting (20%)
-        - Keywords & Skills (25%)
-        - Content Quality (25%)
-        - Skill Validation (15%)
-        - ATS Compatibility (15%)
-        """)
-    
-    with col2:
-        st.markdown("""
-        ### 🔍 Skill Validation
-        Verify that your claimed skills are demonstrated in your projects and experience using AI-powered semantic analysis.
-        
-        **No more empty claims!**
-        """)
-    
-    with col3:
-        st.markdown("""
-        ### 🔒 Your Data
-        Resume text is processed using Groq's AI service, and analysis results are saved to your account.
-        You can delete them from History.
-        """)
-    
-    st.markdown("---")
-    
-    # How It Works
-    st.markdown("## 🚀 How It Works")
-    
-    col1, col2, col3 = st.columns(3)
-    
-    with col1:
-        st.markdown("""
-        #### 1️⃣ Upload Your Resume
-        Support for PDF, DOC, and DOCX formats
-        """)
-    
-    with col2:
-        st.markdown("""
-        #### 2️⃣ AI Analysis
-        AI models analyze your resume across multiple dimensions
-        """)
-    
-    with col3:
-        st.markdown("""
-        #### 3️⃣ Get Actionable Feedback
-        Receive detailed recommendations to improve your resume
-        """)
+    st.markdown("## Three moves. Zero guesswork.")
+    st.markdown("""
+<div class="steps">
+<div class="step"><i>📤</i><b>Toss it in</b><span>Upload a PDF, DOC or DOCX. Paste a job description to compare against it.</span></div>
+<div class="step"><i>🤖</i><b>Meet your robot reader</b><span>Scores for formatting, keywords, content, skill proof and ATS compatibility.</span></div>
+<div class="step"><i>🛠️</i><b>Glow it up</b><span>Action items sorted by urgency, so you know where to start.</span></div>
+</div>
+""", unsafe_allow_html=True)
+
+    st.caption("Your résumé text is processed using Groq's AI service, and results are saved "
+               "to your account. You can delete them from History.")
