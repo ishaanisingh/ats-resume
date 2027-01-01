@@ -40,5 +40,5 @@ Let's make sure it likes what it sees.</p>
 </div>
 """, unsafe_allow_html=True)
 
-    st.caption("Your résumé text is processed using Groq's AI service, and results are saved "
-               "to your account. You can delete them from History.")
+    st.caption("Your résumé text is processed using Groq's AI service, and result is saved "
+               "to your account. You can delete it from History.")
